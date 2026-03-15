@@ -1,58 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CNY 紅包 - Happy Chinese New Year</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Portfolio Hub</title>
+  <meta name="description" content="A modular and scalable portfolio webpage to present projects you've created and collaborated on." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div class="background"></div>
-    <div class="ornament-layer" aria-hidden="true">
-        <div class="ornament lantern lantern-left"></div>
-        <div class="ornament lantern lantern-right"></div>
-        <div class="ornament firecracker firecracker-left"></div>
-        <div class="ornament firecracker firecracker-right"></div>
-        <div class="ornament barongsai barongsai-left"><span>獅</span></div>
-        <div class="ornament barongsai barongsai-right"><span>獅</span></div>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Portfolio</p>
+      <h1>All Projects I Created &amp; Contributed To</h1>
+      <p class="hero__subtitle">
+        A modular, scalable showcase with filtering, search, and repository links.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">View Projects</a>
+        <a class="btn btn--ghost" href="#repo-guide">Create New GitHub Repos</a>
+      </div>
     </div>
+  </header>
 
-    <div class="container">
-        <div class="envelope-wrapper">
-            <div class="envelope" id="envelope">
-                <div class="envelope-front">
-                    <img id="envelope-image" src="images/cropped_hb_2.png" alt="Red Envelope" class="envelope-image">
-                    <script>document.getElementById('envelope-image').src = `images/cropped_hb_${Math.floor(Math.random() * 3) + 1}.png`;</script>
-                    <div class="envelope-shine"></div>
-                </div>
-                <div class="envelope-back"></div>
-                <div class="envelope-flap"></div>
-            </div>
-        </div>
+  <main class="layout">
+    <section class="panel controls" aria-label="Project controls">
+      <label class="search">
+        <span class="search__label">Search</span>
+        <input id="search-input" type="search" placeholder="Type project name, stack, or role" />
+      </label>
+      <div class="filters" id="filters"></div>
+    </section>
 
-        <button id="open-btn" class="open-button">點擊開啟 (Click to Open)</button>
-    </div>
+    <section id="projects" class="panel">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <span id="project-count" aria-live="polite"></span>
+      </div>
+      <div id="project-grid" class="project-grid"></div>
+      <p id="empty-state" class="empty-state" hidden>No projects matched your filter.</p>
+    </section>
 
-    <div id="modal" class="modal hidden">
-        <div class="modal-content">
-            <button id="close-btn" class="close-button">&times;</button>
-            <div class="card">
-                <div class="card-header">
-                    <h2>新年快樂! </h2>
-                    <p class="subject" id="card-subject"></p>
-                </div>
-                <div class="card-body">
-                    <p id="card-message" class="message"></p>
-                </div>
-                <div class="card-footer">
-                    <p>From <strong>Chandra and Linlin</strong></p>
-                    <p class="footer-text">新年快樂 🧧</p>
-                </div>
-            </div>
-            <button id="next-btn" class="next-button">Next 紅包</button>
-        </div>
-    </div>
+    <section id="repo-guide" class="panel">
+      <div class="section-title">
+        <h2>New GitHub Repositories</h2>
+      </div>
+      <ol class="repo-steps">
+        <li>Create a new repository in GitHub (or with <code>gh repo create</code>).</li>
+        <li>Use a naming convention like <code>portfolio-&lt;project-name&gt;</code>.</li>
+        <li>Add README, license, and starter labels from the template section below.</li>
+      </ol>
+      <pre><code>gh repo create your-org/portfolio-new-project --public --clone
+cd portfolio-new-project
+printf "# portfolio-new-project\n" > README.md
+git add README.md
+git commit -m "chore: initialize repository"
+git push -u origin main</code></pre>
+    </section>
+  </main>
 
-    <script src="script.js"></script>
+  <footer class="footer">
+    <p>Built for long-term growth: add projects in one file and everything updates automatically.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
