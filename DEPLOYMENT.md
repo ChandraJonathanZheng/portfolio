@@ -63,8 +63,9 @@ This repo already includes a GitHub Actions workflow at:
 1. Create a GitHub repo and push this project.
 2. Make sure your default branch is `main`.
 3. In GitHub: **Settings > Pages > Build and deployment > Source = GitHub Actions**.
-4. Push any commit to `main` (or run workflow manually from Actions tab).
-5. Your site will be live at:
+4. Push any commit to `main` to deploy through the production `github-pages` environment.
+5. Or run the workflow manually from the Actions tab and choose `staging` if you want a separately tracked deployment environment for testing/approvals.
+6. Your site will be live at:
    - `https://<username>.github.io/<repo>/`
 
 If your repo is named `portfolio`, example URL:
