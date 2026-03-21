@@ -5,6 +5,15 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      environment_name:
+        description: Deployment environment to use for this run
+        required: true
+        default: github-pages
+        type: choice
+        options:
+          - github-pages
+          - staging
 
 permissions:
   contents: read
@@ -12,13 +21,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event.inputs.environment_name || 'github-pages' }}
   cancel-in-progress: true
 
 jobs:
   deploy:
     environment:
-      name: github-pages
+      name: ${{ github.event.inputs.environment_name || 'github-pages' }}
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:

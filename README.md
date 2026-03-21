@@ -37,8 +37,9 @@ This repo includes auto-deploy workflow:
 
 1. Push this project to a GitHub repo (default branch `main`).
 2. Go to **Settings > Pages**, set source to **GitHub Actions**.
-3. Push a commit to `main`.
-4. Open: `https://<username>.github.io/<repo>/`
+3. Push a commit to `main` for the production `github-pages` environment.
+4. Optionally run the workflow manually from **Actions** and choose the `staging` environment for a separately tracked deployment run.
+5. Open: `https://<username>.github.io/<repo>/`
 
 ## Customizing Messages
 
